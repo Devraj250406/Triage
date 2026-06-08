@@ -1,70 +1,94 @@
-import { SymbolView } from 'expo-symbols';
-import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
+/**
+ * Tab Layout — 4-Tab Navigation (Stitch-Accurate)
+ *
+ * Per Stitch "Triage Home" bottom nav:
+ * - 4 tabs: HOME, DIGEST, HISTORY, SETTINGS
+ * - SVG line icons (Material Symbols recreations)
+ * - Active: primary (black) text + 2px top border
+ * - Inactive: on-surface-variant
+ * - Background: background/95 (light)
+ * - Labels: label-caps (JetBrains Mono 10px/700)
+ */
 
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import React from 'react';
+import { Tabs } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+import { colors, typography } from '@/constants/DesignTokens';
+import { HomeIcon, DigestIcon, HistoryIcon, SettingsIcon } from '@/components/triage/Icons';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
+        headerShown: false,
+        tabBarStyle: styles.tabBar,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.onSurfaceVariant,
+        tabBarLabelStyle: styles.tabLabel,
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
+          title: 'HOME',
+          tabBarIcon: ({ color, focused }) => (
+            <View style={focused ? styles.activeTab : undefined}>
+              <HomeIcon size={24} color={color} fill={focused} />
+            </View>
           ),
         }}
       />
       <Tabs.Screen
-        name="two"
+        name="digest"
         options={{
-          title: 'Tab Two',
+          title: 'DIGEST',
+          tabBarIcon: ({ color, focused }) => (
+            <View style={focused ? styles.activeTab : undefined}>
+              <DigestIcon size={24} color={color} fill={focused} />
+            </View>
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="history"
+        options={{
+          title: 'HISTORY',
           tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
+            <HistoryIcon size={24} color={color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: 'SETTINGS',
+          tabBarIcon: ({ color }) => (
+            <SettingsIcon size={24} color={color} />
           ),
         }}
       />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  tabBar: {
+    backgroundColor: colors.background,
+    borderTopWidth: 1,
+    borderTopColor: colors.outlineVariant30,
+    height: 64,
+    paddingBottom: 8,
+    paddingTop: 8,
+  },
+  tabLabel: {
+    fontFamily: 'JetBrainsMono_700Bold',
+    fontSize: 10,
+    letterSpacing: 0.88,
+    marginTop: 2,
+  },
+  activeTab: {
+    borderTopWidth: 2,
+    borderTopColor: colors.primary,
+    paddingTop: 4,
+  },
+});
