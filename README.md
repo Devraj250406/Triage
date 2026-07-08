@@ -1,6 +1,5 @@
 <div align="center">
-  <img src="https://drive.google.com/file/d/1H9-nSE9w-m5FGTtL83G6eLMseH817L44/view?usp=sharing" alt="Triage Hero Image" width="100%" />
-
+<img src="https://drive.google.com/file/d/1H9-nSE9w-m5FGTtL83G6eLMseH817L44/view?usp=sharing" alt="Triage Hero Image" width="100%" />
   <h1>Triage</h1>
   <p><b>Context-Aware Notification Intelligence</b></p>
 
