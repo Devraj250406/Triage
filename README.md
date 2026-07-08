@@ -10,8 +10,11 @@
   If hosting on GitHub, drag-and-drop the image into a GitHub issue/PR comment box to 
   get a stable githubusercontent.com URL, then paste it here.
 -->
-<img src="https://i.ibb.co/7dWMGfPg/screen.png" alt="Triage app — Home screen showing the Signal Line and tiered notification feed" width="360" />
-
+<img
+    src="https://i.ibb.co/7dWMGfPg/screen.png"
+    alt="Triage app"
+    width="1000"
+  />
 <br />
 
 *A 4-tier decision cascade that reasons about your context, learns from your corrections, and keeps most of your notification content off the network entirely.*
